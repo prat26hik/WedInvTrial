@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Luxury Wedding Invite</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Great+Vibes&family=Poppins:wght@300;400&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Poppins,sans-serif;background:#0b0f2f;color:#f5d7a1;overflow:hidden}
+
+/* PRELOADER */
+#preloader{
+position:fixed;top:0;left:0;width:100%;height:100%;
+background:#0b0f2f;display:flex;justify-content:center;align-items:center;
+flex-direction:column;z-index:9999;
+}
+
+.shimmer{
+font-family:'Great Vibes',cursive;font-size:2.5rem;
+background:linear-gradient(90deg,#f5d7a1 25%,#ffffff 50%,#f5d7a1 75%);
+background-size:200% auto;
+color:transparent;
+-webkit-background-clip:text;
+animation:shine 2s linear infinite;
+}
+
+@keyframes shine{
+0%{background-position:200% center}
+100%{background-position:-200% center}
+}
+
+.tap-text{margin-top:20px;font-size:.9rem;opacity:.7}
+
+.screen{
+height:100vh;width:100vw;position:absolute;top:0;left:0;
+display:flex;flex-direction:column;justify-content:center;align-items:center;
+text-align:center;padding:20px;
+background-size:cover;background-position:center;
+opacity:0;transform:scale(1.1);
+transition:all 1s ease;
+}
+
+.screen::after{
+content:"";position:absolute;width:100%;height:100%;top:0;left:0;
+background:rgba(11,15,47,0.65);z-index:0;
+}
+
+.screen>*{z-index:1}
+.active{opacity:1;transform:scale(1)}
+
+h1,h2{font-family:'Playfair Display',serif}
+.script{font-family:'Great Vibes',cursive;font-size:3rem}
+.big{font-size:2.5rem}
+.medium{font-size:1.2rem}
+.small{font-size:.85rem;opacity:.8}
+
+.btn{margin-top:20px;padding:12px 26px;border:1px solid #f5d7a1;background:transparent;color:#f5d7a1;cursor:pointer}
+
+.music-btn{position:fixed;top:20px;right:20px;border:1px solid #f5d7a1;padding:6px 10px;font-size:.8rem;cursor:pointer}
+
+.countdown{font-size:1.5rem;margin-top:15px}
+</style>
+</head>
+<body>
+
+<div id="preloader" onclick="startExperience()">
+<div class="shimmer">Prathik & Harshitha</div>
+<div class="tap-text">Tap to open</div>
+</div>
+
+<!-- INTRO (NAME FIXED CENTER, NO MOTION) -->
+<div class="screen" id="s1" style="background-image:url('https://images.unsplash.com/photo-1603974372035-2c6c47a2e6c6?q=80&w=1600&auto=format&fit=crop');">
+<div class="particles"></div>
+<div class="light-sweep"></div>
+<div class="content">
+<div class="small">Together with their families</div>
+<h1 class="script">Prathik & Harshitha</h1>
+<div class="medium">Invite you to their Wedding</div>
+</div>
+</div>
+
+<!-- CEREMONY -->
+<div class="screen" id="s2" style="background-image:url('https://images.unsplash.com/photo-1583939003579-730e3918a45a?q=80&w=1600&auto=format&fit=crop');">
+<div class="light-sweep"></div>
+<div class="content">
+<h2 class="big">Wedding Ceremony</h2>
+<div class="medium">23 December 2026</div>
+<div class="small">11:28 AM Muhurat</div>
+</div>
+</div>
+
+<!-- HALDI -->
+<div class="screen" id="s3" style="background-image:url('https://images.unsplash.com/photo-1620921592611-0a3b4b9b16c0?q=80&w=1600&auto=format&fit=crop');">
+<div class="light-sweep"></div>
+<div class="content">
+<h2 class="big">Haldi</h2>
+<div class="medium">22 December 2026 | 10 AM</div>
+</div>
+</div>
+
+<!-- MEHENDI -->
+<div class="screen" id="s4" style="background-image:url('https://images.unsplash.com/photo-1591604466107-ec97de577aff?q=80&w=1600&auto=format&fit=crop');">
+<div class="light-sweep"></div>
+<div class="content">
+<h2 class="big">Mehendi</h2>
+<div class="medium">22 December 2026 | 5 PM</div>
+</div>
+</div>
+
+<!-- MUHURAT -->
+<div class="screen" id="s5" style="background-image:url('https://images.unsplash.com/photo-1606800052052-8d4f6c4c2d62?q=80&w=1600&auto=format&fit=crop');">
+<div class="light-sweep"></div>
+<div class="content">
+<h2 class="big">Muhurat</h2>
+<div class="medium">23 December | 11:28 AM</div>
+</div>
+</div>
+
+<!-- LUNCH -->
+<div class="screen" id="s6" style="background-image:url('https://images.unsplash.com/photo-1551218808-94e220e084d2?q=80&w=1600&auto=format&fit=crop');">
+<div class="light-sweep"></div>
+<div class="content">
+<h2 class="big">Lunch</h2>
+<div class="medium">1:00 PM</div>
+</div>
+</div>
+
+<!-- RECEPTION -->
+<div class="screen" id="s7" style="background-image:url('https://images.unsplash.com/photo-1519225421980-715cb0215aed?q=80&w=1600&auto=format&fit=crop');">
+<div class="light-sweep"></div>
+<div class="content">
+<h2 class="big">Reception</h2>
+<div class="medium">2:00 PM</div>
+</div>
+</div>
+
+<div class="screen" id="s8">
+<div class="light-sweep"></div>
+<div class="content">
+<h2 class="big">Countdown</h2>
+<div id="countdown" class="countdown"></div>
+</div>
+</div>
+
+<div class="screen" id="s9">
+<div class="light-sweep"></div>
+<div class="content">
+<h2 class="big">Venue</h2>
+<div class="medium">YMCA</div>
+<div class="small">Nrupathunga Road, Bangalore</div>
+<button class="btn" onclick="map()">View Map</button>
+</div>
+</div>
+
+
+
+<div class="screen" id="s10">
+  <div class="light-sweep"></div>
+  <div class="content">
+
+    <h2 class="big">RSVP</h2>
+    <p class="small">We would be honored by your presence</p>
+
+    <div class="rsvp-container">
+      <iframe 
+        src="https://forms.gle/tErNF1T83YWFPewK7" 
+        frameborder="0" 
+        marginheight="0" 
+        marginwidth="0">
+      </iframe>
+    </div>
+
+  </div>
+</div>  
+  
+<script>
+let current=1,total=10;
+
+function startExperience(){
+document.getElementById('preloader').style.display='none';
+show(1);
+startAuto();
+initParticles();
+}
+
+function show(n){
+for(let i=1;i<=total;i++)document.getElementById('s'+i).classList.remove('active');
+document.getElementById('s'+n).classList.add('active');
+}
+
+function next(){if(current<total){current++;show(current)}}
+function startAuto(){setInterval(()=>{next()},4000)}
+
+// DEPTH EFFECT (reduced for stability on intro)
+document.addEventListener('mousemove',e=>{
+let x=(e.clientX/window.innerWidth - 0.5)*10;
+let y=(e.clientY/window.innerHeight - 0.5)*10;
+document.querySelectorAll('#s1 .content').forEach(el=>{
+el.style.transform='none'; // FIX: keep intro static
+});
+document.querySelectorAll('.screen:not(#s1) .content').forEach(el=>{
+el.style.transform=`rotateY(${x}deg) rotateX(${-y}deg)`;
+});
+});
+
+function initParticles(){
+let container=document.querySelector('.particles');
+for(let i=0;i<30;i++){
+let span=document.createElement('span');
+span.style.left=Math.random()*100+'%';
+span.style.animationDuration=(5+Math.random()*5)+'s';
+container.appendChild(span);
+}
+}
+
+let startX=0;
+document.addEventListener('click',e=>{if(!e.target.classList.contains('btn')) next()});
+document.addEventListener('touchstart',e=>startX=e.touches[0].clientX);
+document.addEventListener('touchend',e=>{if(startX-e.changedTouches[0].clientX>50) next()});
+
+function map(){window.open('https://maps.google.com?q=YMCA+Nrupathunga+Road+Bangalore')}
+function rsvp(){alert('Integrate RSVP system here')}
+
+function countdown(){
+const d=new Date('December 23, 2026 11:28:00').getTime();
+const now=new Date().getTime();
+const gap=d-now;
+const days=Math.floor(gap/(1000*60*60*24));
+const hrs=Math.floor((gap/(1000*60*60))%24);
+const min=Math.floor((gap/(1000*60))%60);
+const sec=Math.floor((gap/1000)%60);
+document.getElementById('countdown').innerText=`${days}d ${hrs}h ${min}m ${sec}s`;
+}
+setInterval(countdown,1000);
+</script>
+
+</body>
+</html>
